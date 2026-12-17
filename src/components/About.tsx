@@ -25,19 +25,6 @@ export function About() {
     };
   }, []);
 
-  const teamMembers = [
-    {
-      name: 'Marko Bokan',
-      role: 'Founder & Lead 3D Artist',
-      description: 'Master of Architecture with 10 years of experience in high-end CGI and furniture visualization.'
-    },
-    {
-      name: 'Vladimir Danilovich',
-      role: 'Technical Director & Senior 3D Artist',
-      description: 'Architect and CGI/3D specialist with 10 years of experience in architectural visualization and photorealistic rendering.'
-    }
-  ];
-
   return (
     <section
       id="about"
@@ -51,7 +38,7 @@ export function About() {
           }`}
         >
           {/* Section Title */}
-          <div className="text-center mb-16 md:mb-20">
+          <div className="text-center">
             <h2 className="text-4xl md:text-5xl font-light text-black tracking-tight mb-6">
               About Debutiques Studio
             </h2>
@@ -63,48 +50,6 @@ We blend architectural precision with cinematic aesthetics to help furniture des
 
 Having worked closely with furniture designers and product developers, we understand how design intent translates into visual storytelling. Each image we create reflects that dialogue — refined, consistent, and deeply rooted in the tactile reality of design.
               </p>
-            </div>
-          </div>
-
-          {/* Team Grid */}
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-              {teamMembers.map((member, index) => (
-                <div
-                  key={index}
-                  className={`transition-all duration-1000 ${
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                  } ${index === 1 ? 'md:col-start-2' : ''}`}
-                  style={{ transitionDelay: `${(index + 1) * 150}ms` }}
-                >
-                  {/* Team Photo or Empty Space */}
-                  <div className="relative aspect-[3/4] mb-6 overflow-hidden bg-neutral-200 border border-neutral-300 max-w-md mx-auto">
-                    {index === 0 && (
-                      <img
-                        src="/assets/IMG_7940 copy.webp"
-                        alt={member.name}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-
-                  {/* Member Info */}
-                  <div className="text-center">
-                    <h3 className="text-xl md:text-2xl font-light text-black mb-2 tracking-tight">
-                      {member.name}
-                    </h3>
-                    <p className="text-sm uppercase tracking-widest text-neutral-500 mb-4">
-                      {member.role}
-                    </p>
-                    {member.description && (
-                      <p className="text-neutral-600 font-light leading-relaxed text-sm md:text-base">
-                        {member.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </div>
